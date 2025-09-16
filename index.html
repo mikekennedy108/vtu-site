@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Viral Trade‑Up (VTU) — Turn Forgotten Junk Into Fame, Fortune, and Freedom</title>
+  <meta name="description" content="VTU is the global game of trading up. Start tiny, trade smart, go viral. Join for $7/month and unlock badges, status, perks, and a supportive community." />
+  <style>
+    :root{
+      --blue:#1DA1F2;       /* Electric Blue */
+      --purple:#9C27B0;     /* Prime Purple */
+      --pink:#E040FB;       /* Electric Pink */
+      --navy:#0A0A23;       /* Deep Navy */
+      --ink:#E6E8F2;        /* Light ink on dark */
+      --card:#15153a;       /* Card base */
+      --muted:#8F93C2;      /* Muted copy */
+      --success:#22d3ee;    /* accents */
+      --accent:#7c4dff;
+      --white:#ffffff;
+      --shadow:rgba(0,0,0,.5);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(800px 500px at 20% -10%, rgba(29,161,242,.15), transparent),
+                  radial-gradient(600px 400px at 90% -20%, rgba(156,39,176,.14), transparent),
+                  var(--navy);
+      color:var(--ink);
+      line-height:1.65;
+      overflow-x:hidden;
+    }
+    a{color:var(--blue); text-decoration:none}
+    a:hover{opacity:.9}
+
+    /* Sticky CTA bar */
+    .sticky-cta{
+      position:sticky; top:0; z-index:1000;
+      backdrop-filter: blur(8px);
+      background: rgba(10,10,35,.55);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .bar{max-width:1140px; margin:0 auto; display:flex; align-items:center; gap:1rem; padding:.6rem 1rem}
+    .bar b{font-weight:700}
+    .bar .grow{flex:1}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:.9rem 1.25rem; border-radius:999px; font-weight:700; letter-spacing:.2px;
+      background: linear-gradient(90deg, var(--blue), var(--pink));
+      color:#fff; border:none; cursor:pointer; box-shadow:0 10px 22px rgba(0,0,0,.25);
+      transition: transform .06s ease, box-shadow .2s ease;
+    }
+    .btn:hover{transform:translateY(-1px); box-shadow:0 16px 28px rgba(0,0,0,.32)}
+    .btn--ghost{background:transparent; color:var(--ink); border:1px solid rgba(255,255,255,.12)}
+
+    /* Hero */
+    header.hero{
+      padding: 72px 16px 36px; text-align:center;
+      background: radial-gradient(1200px 420px at 50% -10%, rgba(124,77,255,.25), transparent);
+    }
+    .hero img.logo{
+      max-width:260px; margin-bottom:1rem;
+    }
+    .hero h1{font-size: clamp(2.2rem, 3.8vw, 3.6rem); margin:.25rem 0 .5rem; line-height:1.1}
+    .sub{max-width:900px; margin:0 auto 1.25rem; color:var(--muted)}
+    .hero-cta{display:flex; gap:.75rem; justify-content:center; flex-wrap:wrap; margin-top:1rem}
+
+    /* Sections */
+    .wrap{max-width:1140px; margin:0 auto; padding: 8px 16px 64px}
+    section.block{background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)); border:1px solid rgba(255,255,255,.06); border-radius:16px; padding:24px; margin:18px 0; box-shadow:0 14px 34px rgba(0,0,0,.28)}
+    .kicker{display:inline-block; font-size:.8rem; letter-spacing:.4px; text-transform:uppercase; color:var(--success); background: rgba(34,211,238,.12); padding:.25rem .6rem; border-radius:999px; margin-bottom:.5rem}
+    h2{font-size: clamp(1.35rem, 2.4vw, 2rem); margin:.35rem 0 .6rem}
+
+    /* Grid */
+    .grid{display:grid; gap:16px}
+    @media(min-width:760px){ .grid.cols-2{grid-template-columns:1fr 1fr} .grid.cols-3{grid-template-columns:repeat(3,1fr)} }
+
+    /* Cards */
+    .card{background:var(--card); border:1px solid rgba(255,255,255,.06); border-radius:14px; padding:18px; box-shadow:0 10px 22px rgba(0,0,0,.22)}
+    .metric{font-size:2rem; font-weight:800}
+    .muted{color:var(--muted)}
+
+    /* Stepper */
+    .step{display:flex; gap:12px; align-items:flex-start}
+    .bubble{min-width:36px; height:36px; border-radius:999px; background: linear-gradient(180deg, var(--blue), var(--pink)); display:flex; align-items:center; justify-content:center; font-weight:800}
+
+    /* Badge grid */
+    .badge{display:flex; align-items:center; gap:10px}
+    .pill{font-size:.75rem; padding:.25rem .6rem; border-radius:999px; border:1px solid rgba(255,255,255,.12)}
+
+    /* Pricing */
+    .price{font-size:2.4rem; font-weight:900}
+    .strike{opacity:.5; text-decoration:line-through}
+
+    /* Footer */
+    footer{opacity:.75; text-align:center; padding:32px 16px}
+  </style>
+</head>
+<body>
+  <!-- Sticky CTA bar -->
+  <div class="sticky-cta">
+    <div class="bar">
+      <img src="A_logo_for_Viral_Trade-Up_(VTU)_is_displayed_in_an.png" alt="VTU Logo" style="height:40px">
+      <div class="grow">Start trading up today — <b>$7/month</b>, cancel anytime.</div>
+      <a class="btn btn--ghost" href="#how">How it works</a>
+      <a class="btn" href="#join">Join VTU</a>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <img src="A_logo_for_Viral_Trade-Up_(VTU)_is_displayed_in_an.png" alt="Viral Trade-Up Logo" class="logo">
+    <h1>Trade Small. Post Big. <span style="background:linear-gradient(90deg,var(--blue),var(--pink)); -webkit-background-clip:text; background-clip:text; color:transparent;">Go Viral.</span></h1>
+    <p class="sub">Viral Trade‑Up (VTU) is the digital game of turning forgotten items into opportunity. Start with almost nothing, make your first trade, and let the crowd fuel your momentum.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#join">Join for $7/Month</a>
+      <a class="btn btn--ghost" href="#stories">See proof</a>
+    </div>
+  </header>
+
+  <!-- Content remains unchanged -->
+  <main class="wrap">
+    <!-- Proof of concept: Kyle & Ryan -->
+    <section id="stories" class="block">
+      <span class="kicker">Hero Stories</span>
+      <h2>From Paperclip & Penny to a House — Social Proof that Stopped the Internet</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Kyle MacDonald — The Original Trade‑Up Legend</h3>
+          <p>In 2005, Kyle started with a red paperclip and executed 14 trades over a year to acquire a home. The world watched, cheered, and learned: narrative + persistence = impossible outcomes.</p>
+        </div>
+        <div class="card">
+          <h3>Ryan Trahan — The Modern, Accelerated Model</h3>
+          <p>Ryan began with a penny, aimed for a house in a week, and still traded his way to a house in about 30 days — then gifted it to a subscriber. The lesson: attention accelerates everything.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Global Opportunity / Stats -->
+    <section class="block">
+      <span class="kicker">Global Potential</span>
+      <h2>Trillions in Idle Value — Sitting in Storage Units, Garages, and Attics</h2>
+      <div class="grid cols-3">
+        <div class="card">
+          <div class="metric">$38B+</div>
+          <div class="muted">Annual U.S. spend on storage units alone</div>
+        </div>
+        <div class="card">
+          <div class="metric">Trillions</div>
+          <div class="muted">Estimated value of unused goods worldwide</div>
+        </div>
+        <div class="card">
+          <div class="metric">Millions</div>
+          <div class="muted">Of items depreciating in closets, garages, and attics</div>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:12px">Unlocking even a tiny fraction of that value changes lives — and the fastest path is a trade‑up journey amplified by social media.</p>
+    </section>
+
+    <!-- Why This Works -->
+    <section class="block">
+      <span class="kicker">Psychology</span>
+      <h2>Why This Works: The Hidden Forces Behind Trade‑Up</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <b>Different Perspectives on Value</b>
+          <p class="muted">One person’s “junk” is another’s treasure. Each trade leverages value gaps — the item you’re giving up is worth more to the person receiving it than it is to you.</p>
+        </div>
+        <div class="card">
+          <b>The Magnetism of Collectability</b>
+          <p class="muted">Collecting is instinctive. From sneakers to retro tech, the urge to complete a set drives demand far beyond raw utility.</p>
+        </div>
+        <div class="card">
+          <b>Desire to Help & Join the Story</b>
+          <p class="muted">People like to contribute to something bigger. Participating in your journey gives them pride and ownership: “I was part of that climb.”</p>
+        </div>
+        <div class="card">
+          <b>The Viral Arc of Storytelling</b>
+          <p class="muted">Each trade is content. Posting progress turns ordinary exchanges into episodes people follow, share, and root for.</p>
+        </div>
+        <div class="card">
+          <b>Social Proof & Status</b>
+          <p class="muted">Badges, milestones, and visible wins build credibility. Recognition fuels motivation — in you and your audience.</p>
+        </div>
+        <div class="card">
+          <b>Community Acceleration</b>
+          <p class="muted">VTU concentrates attention. Boosts, referrals, and shared audiences compress the time between trades and magnify outcomes.</p>
+        </div>
+      </div>
+      <p style="margin-top:12px">Put these forces together and you don’t just have transactions — you have a movement powered by psychology and amplified by social media.</p>
+    </section>
+
+    <!-- How it works -->
+    <section id="how" class="block">
+      <span class="kicker">How It Works</span>
+      <h2>Start Tiny. Trade Smart. Build Audience. Repeat.</h2>
+      <div class="grid cols-2">
+        <div class="card step"><div class="bubble">1</div><div><b>Pick a starting item</b><br><span class="muted">Anything idle works: an old gadget, a book set, even a single coin.</span></div></div>
+        <div class="card step"><div class="bubble">2</div><div><b>Post the story</b><br><span class="muted">Use our prompts & templates to publish your first trade post fast.</span></div></div>
+        <div class="card step"><div class="bubble">3</div><div><b>Make the trade</b><br><span class="muted">Document it with photos/shorts. Verified trades earn you badges.</span></div></div>
+        <div class="card step"><div class="bubble">4</div><div><b>Scale attention</b><br><span class="muted">Leverage the VTU community boosts + referrals to accelerate.</span></div></div>
+      </div>
+      <p style="margin-top:12px">Each trade compounds your <i>item value</i> and your <i>audience value</i>. That’s when momentum kicks in.</p>
+    </section>
+
+    <!-- Badges & Merch -->
+    <section class="block">
+      <span class="kicker">Status & Rewards</span>
+      <h2>Badges, Leaderboards, and Exclusive Merch Drops</h2>
+      <div class="grid cols-3">
+        <div class="card badge"><span class="pill">Milestone</span><div><b>First Five</b><br><span class="muted">Hit five verified trades—unlock your first metal badge.</span></div></div>
+        <div class="card badge"><span class="pill">Founders</span><div><b>Founding Member Flair</b><br><span class="muted">Permanent profile indicator + priority access to secret challenges.</span></div></div>
+        <div class="card badge"><span class="pill">Network</span><div><b>Referral Boosts</b><br><span class="muted">Invite friends, climb faster, unlock limited merch drops.</span></div></div>
+      </div>
+    </section>
+
+    <!-- Challenge CTA -->
+    <section class="block">
+      <span class="kicker">Your Move</span>
+      <h2>How far can <span style="background:linear-gradient(90deg,var(--blue),var(--pink)); -webkit-background-clip:text; background-clip:text; color:transparent;">you</span> go — and how fast?</h2>
+      <p>You don’t need millions of followers. You need a starting point, a storyline, and a system. VTU gives you the structure and the push. Your attic, garage, or storage unit provides the fuel.  Get in early.  Today’s leaders could be tomorrow’s influencers and celebrities.</p>
+      <div style="margin-top:12px; display:flex; gap:.75rem; flex-wrap:wrap">
+        <a class="btn" href="#join">Join for $7/Month</a>
+        <a class="btn btn--ghost" href="#faq">Questions?</a>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="join" class="block">
+      <span class="kicker">Membership</span>
+      <h2>Simple pricing designed to get you moving today</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <div class="price">$7<span class="muted">/mo</span></div>
+          <ul style="margin:10px 0 0; padding-left:18px">
+            <li>Community access + verification</li>
+            <li>Trade templates & post prompts</li>
+            <li>Badge & leaderboard eligibility</li>
+            <li>Referral perks & boost slots</li>
+            <li>Early access to merch drops</li>
+          </ul>
+        </div>
+        <div class="card">
+          <b>Why not free?</b>
+          <p class="muted">Skin in the game curbs spam and accelerates serious players. Your $7 fuels platform boosts and community rewards that return many times over.</p>
+          <div style="margin-top:12px">
+            <a class="btn" href="#">Become a Member</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="block">
+      <span class="kicker">FAQ</span>
+      <h2>Quick Answers</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <b>Do I need followers?</b>
+          <p class="muted">No. You’ll start with your circle and gain momentum from VTU boosts, referrals, and repeat trades.</p>
+        </div>
+        <div class="card">
+          <b>What if my first item is tiny?</b>
+          <p class="muted">Perfect. The best stories start small. The arc is what people share.</p>
+        </div>
+        <div class="card">
+          <b>Is this reselling?</b>
+          <p class="muted">It’s better. You’re building story equity and status—not just flipping inventory.</p>
+        </div>
+        <div class="card">
+          <b>Can I donate a trade?</b>
+          <p class="muted">Yes. Philanthropic trades earn special badges and often perform best on social.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © Viral Trade‑Up — All rights reserved
+  </footer>
+</body>
+</html>
+
+
